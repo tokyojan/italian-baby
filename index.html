@@ -2,15 +2,15 @@
 <html lang="en" data-theme="dentists_teeth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="My Baby" />
+  <meta name="apple-mobile-web-app-title" content="Italian Anki" />
   <meta id="theme-color-meta" name="theme-color" content="#EBF8FC" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='42' fill='%230284C7'/%3E%3Cpath d='M90 138 C90 138 38 106 38 69 C38 50 53 38 70 38 C80 38 86 44 90 51 C94 44 100 38 110 38 C127 38 142 50 142 69 C142 106 90 138 90 138 Z' fill='%23FAF7F2'/%3E%3Crect x='63' y='74' width='18' height='11' rx='3' fill='%233D6B4E'/%3E%3Crect x='81' y='74' width='18' height='11' rx='1' fill='%23FFFFFF' stroke='%23EAE2D7' stroke-width='1'/%3E%3Crect x='99' y='74' width='18' height='11' rx='3' fill='%23C84B31'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='42' fill='%230284C7'/%3E%3Cpath d='M90 138 C90 138 38 106 38 69 C38 50 53 38 70 38 C80 38 86 44 90 51 C94 44 100 38 110 38 C127 38 142 50 142 69 C142 106 90 138 90 138 Z' fill='%23FAF7F2'/%3E%3Crect x='63' y='74' width='18' height='11' rx='3' fill='%233D6B4E'/%3E%3Crect x='81' y='74' width='18' height='11' rx='1' fill='%23FFFFFF' stroke='%23EAE2D7' stroke-width='1'/%3E%3Crect x='99' y='74' width='18' height='11' rx='3' fill='%23C84B31'/%3E%3C/svg%3E" />
-  <title>My Baby</title>
+  <title>Italian Anki — Italiano Quotidiano</title>
   <style>
     /* Default Theme: Dentist & Teeth (🦷) */
     :root, html[data-theme="dentists_teeth"] {
@@ -229,6 +229,8 @@
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
+    button { touch-action: manipulation; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 
     html, body {
       position: fixed;
@@ -249,8 +251,8 @@
       transition: background 0.35s ease, color 0.25s ease;
     }
 
-    @media (display-mode: standalone) {
-      html, body { height: 100vh !important; }
+    @media (display-mode: standalone), (display-mode: fullscreen) {
+      html, body { height: 100dvh !important; min-height: 100dvh !important; }
     }
 
     /* Full-screen animated theme canvas behind app */
@@ -312,8 +314,8 @@
       margin-top: 2px;
     }
     .icon-btn {
-      min-height: 38px;
-      min-width: 38px;
+      min-height: 44px;
+      min-width: 44px;
       padding: 0 11px;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -342,8 +344,8 @@
       align-items: center;
     }
     .theme-trigger {
-      min-width: 40px;
-      min-height: 38px;
+      min-width: 44px;
+      min-height: 44px;
       padding: 0 9px;
       border-radius: 12px;
       border: 1.5px solid var(--primary);
@@ -434,7 +436,7 @@
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 700;
-      min-height: 36px;
+      min-height: 44px;
       border-radius: 10px;
       touch-action: manipulation;
       cursor: pointer;
@@ -543,6 +545,7 @@
     .badge-fem { background: var(--fem-soft); color: var(--fem); }
     .badge-verb { background: var(--verb-soft); color: var(--verb); }
     .badge-neut { background: var(--slate-soft); color: var(--slate); }
+    .word-it, .word-en, .example-box { user-select: text; -webkit-user-select: text; }
 
     /* Buttons */
     .btn {
@@ -563,7 +566,7 @@
     .btn-primary { background: var(--primary); color: #FFFFFF; width: 100%; }
     .btn-soft { background: var(--elev); color: var(--ink); }
     .btn-outline { background: var(--surface-solid); color: var(--ink); border: 1px solid var(--border); }
-    .btn-sm { min-height: 38px; padding: 0 12px; font-size: 13px; border-radius: 12px; }
+    .btn-sm { min-height: 44px; padding: 0 12px; font-size: 13px; border-radius: 12px; }
 
     /* Study View */
     .study-prog { height: 4px; background: var(--elev); width: 100%; flex-shrink: 0; }
@@ -881,6 +884,10 @@
     }
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
 
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+
     /* Practice */
     .art-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .accent-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 10px 0; }
@@ -1001,7 +1008,7 @@
   <div id="app">
     <header id="topbar" class="topbar">
       <div>
-        <div class="brand-title">My Baby</div>
+        <div class="brand-title">Italian Anki</div>
         <div class="brand-sub">Italiano Quotidiano · A1–A2</div>
       </div>
       <div style="display:flex;align-items:center;gap:7px;">
@@ -1214,8 +1221,10 @@
         particles: [],
         rafId: 0,
         lastTs: 0,
+        lastDrawTs: 0,
         themeId: "dentists_teeth"
       };
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       function makeBgParticles(themeId, w, h) {
         const list = [];
@@ -1322,7 +1331,7 @@
 
       function resizeBgCanvas() {
         if (!bgAnim.canvas) return;
-        bgAnim.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        bgAnim.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         bgAnim.w = window.innerWidth;
         bgAnim.h = window.innerHeight;
         bgAnim.canvas.width = Math.floor(bgAnim.w * bgAnim.dpr);
@@ -1331,7 +1340,13 @@
       }
 
       function tickBgCanvas(ts) {
-        if (!bgAnim.ctx) return;
+        bgAnim.rafId = 0;
+        if (!bgAnim.ctx || document.hidden || prefersReducedMotion) return;
+        if (bgAnim.lastDrawTs && ts - bgAnim.lastDrawTs < 1000 / 30) {
+          bgAnim.rafId = window.requestAnimationFrame(tickBgCanvas);
+          return;
+        }
+        bgAnim.lastDrawTs = ts;
         const dt = bgAnim.lastTs ? Math.min(0.05, (ts - bgAnim.lastTs) / 1000) : 0.016;
         bgAnim.lastTs = ts;
 
@@ -1402,6 +1417,11 @@
         bgAnim.particles = makeBgParticles(state.theme, bgAnim.w, bgAnim.h);
         if (bgAnim.rafId) window.cancelAnimationFrame(bgAnim.rafId);
         bgAnim.lastTs = 0;
+        bgAnim.lastDrawTs = 0;
+        if (prefersReducedMotion) {
+          bgAnim.canvas.classList.add("hidden");
+          return;
+        }
         bgAnim.rafId = window.requestAnimationFrame(tickBgCanvas);
       }
 
@@ -1496,9 +1516,11 @@
         if (!("speechSynthesis" in window)) return null;
         try {
           const list = window.speechSynthesis.getVoices() || [];
-          const itList = list.filter(function (v) { return (v.lang || "").toLowerCase().indexOf("it") === 0; });
-          itVoice = itList.find(function (v) { return /alice|federica|luca|enhanced|premium/i.test(v.name || ""); })
-            || itList.find(function (v) { return v.lang === "it-IT" || v.lang === "it_IT"; })
+          const itList = list.filter(function (v) { return /^it(?:[-_]|$)/i.test(v.lang || ""); });
+          const itItaly = itList.filter(function (v) { return (v.lang || "").replace(/_/g, "-").toLowerCase() === "it-it"; });
+          itVoice = itItaly.find(function (v) { return /alice|federica|luca|enhanced|premium/i.test(v.name || ""); })
+            || itItaly[0]
+            || itList.find(function (v) { return /enhanced|premium/i.test(v.name || ""); })
             || itList[0]
             || null;
           return itVoice;
@@ -1509,14 +1531,24 @@
         if (!text || !("speechSynthesis" in window)) return;
         unlockAudio();
         try {
-          window.speechSynthesis.cancel();
           const voice = pickItalianVoice();
+          if (!voice || !/^it(?:[-_]|$)/i.test(voice.lang || "")) {
+            showToast("Italian voice unavailable. Enable an Italian voice in iPhone settings and try again.");
+            return;
+          }
+          window.speechSynthesis.cancel();
           const utt = new SpeechSynthesisUtterance(text);
-          utt.lang = "it-IT";
-          if (voice) utt.voice = voice;
+          utt.lang = (voice.lang || "it-IT").replace(/_/g, "-");
+          utt.voice = voice;
           utt.rate = rate || 0.95;
           window.speechSynthesis.speak(utt);
         } catch (e) {}
+      }
+
+      function tagItalianText(root) {
+        if (!root || !root.querySelectorAll) return;
+        if (root.matches && root.matches(".word-it")) root.lang = "it-IT";
+        root.querySelectorAll(".word-it").forEach(function (el) { el.lang = "it-IT"; });
       }
 
       let toastTimer = null;
@@ -2141,7 +2173,7 @@
             body += "</div>";
             body += "<div class=\"example-box\">";
             body += "<div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;\"><span style=\"font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;\">Example</span><button id=\"pin-ex-play\" class=\"icon-btn tap\" style=\"min-height:28px;padding:0 8px;font-size:12px;\" type=\"button\">🔊</button></div>";
-            body += "<div style=\"font-size:14px;font-weight:700;line-height:1.35;\">" + highlightExample(w[9], w[4]) + "</div>";
+            body += "<div lang=\"it-IT\" style=\"font-size:14px;font-weight:700;line-height:1.35;\">" + highlightExample(w[9], w[4]) + "</div>";
             body += "<div style=\"font-size:13px;color:var(--muted);margin-top:3px;\">" + esc(w[10]) + "</div></div>";
             body += "<div class=\"spotlight-box\"><div style=\"font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;\">Pattern · " + esc(pat.title) + "</div><div style=\"font-size:13px;margin-top:4px;line-height:1.4;\">" + esc(pat.rule) + "</div></div>";
             body += "<div class=\"rate-grid\" style=\"width:100%;margin-top:4px;\">";
@@ -2231,7 +2263,7 @@
           html += "<span style=\"font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;\">Everyday Italian</span>";
           html += "<div style=\"display:flex;gap:6px;\"><button id=\"btn-ex-play\" class=\"icon-btn tap\" style=\"min-height:30px;padding:0 8px;font-size:12px;\" type=\"button\">🔊</button><button id=\"btn-ex-slow\" class=\"icon-btn tap\" style=\"min-height:30px;padding:0 8px;font-size:12px;\" type=\"button\">🐢</button></div>";
           html += "</div>";
-          html += "<div style=\"font-size:15px;font-weight:700;line-height:1.38;\">" + highlightExample(w[9], w[4]) + "</div>";
+          html += "<div lang=\"it-IT\" style=\"font-size:15px;font-weight:700;line-height:1.38;\">" + highlightExample(w[9], w[4]) + "</div>";
           html += "<div style=\"font-size:13px;color:var(--muted);margin-top:4px;\">" + esc(w[10]) + "</div>";
           html += "</div>";
 
@@ -2359,7 +2391,7 @@
               ["casa vs cassa", "Single vs Double S", "casa, cassa"]
             ];
             sounds.forEach(function (r) {
-              html += "<div class=\"deck-card tap\" data-gspeak=\"" + esc(r[2]) + "\" style=\"padding:12px 14px;\">";
+              html += "<div class=\"deck-card tap\" lang=\"it-IT\" data-gspeak=\"" + esc(r[2]) + "\" style=\"padding:12px 14px;\">";
               html += "<div style=\"display:flex;justify-content:space-between;align-items:center;\">";
               html += "<div><strong style=\"color:var(--primary);font-size:15.5px;\">" + esc(r[0]) + "</strong> <span style=\"font-weight:700;font-size:13px;\">→ " + esc(r[1]) + "</span><div style=\"font-size:12px;color:var(--muted);margin-top:2px;\">" + esc(r[2]) + "</div></div>";
               html += "<span style=\"font-size:18px;\">🔊</span></div></div>";
@@ -2947,6 +2979,22 @@
         window.addEventListener("resize", resizeBgCanvas);
         if (window.visualViewport) {
           window.visualViewport.addEventListener("resize", resizeBgCanvas);
+        }
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) {
+            if (bgAnim.rafId) window.cancelAnimationFrame(bgAnim.rafId);
+            bgAnim.rafId = 0;
+          } else if (bgAnim.ctx && !prefersReducedMotion && !bgAnim.rafId) {
+            bgAnim.lastTs = 0;
+            bgAnim.rafId = window.requestAnimationFrame(tickBgCanvas);
+          }
+        });
+        if ("MutationObserver" in window) {
+          const languageObserver = new MutationObserver(function (records) {
+            records.forEach(function (record) { record.addedNodes.forEach(tagItalianText); });
+          });
+          languageObserver.observe(document.body, { childList: true, subtree: true });
+          tagItalianText(document.body);
         }
 
         const themeBtn = document.getElementById("btn-theme");
